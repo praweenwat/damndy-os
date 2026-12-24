@@ -311,7 +311,7 @@ kbd{font:500 11px var(--font);color:var(--text2);background:var(--fill3);border-
 @keyframes mpop{from{opacity:0;transform:scale(.97)}}
 #menu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px 10px;border-radius:calc(9px * var(--sq));corner-shape:var(--cs);cursor:pointer;text-align:left;font-size:14px;min-height:32px}
 #menu button:hover:where(html:not(.tch) *){background:var(--accent);color:#fff}#menu button:hover:where(html:not(.tch) *) small,#menu button:hover:where(html:not(.tch) *) .i{color:rgba(255,255,255,.85)}#menu button:hover:where(html:not(.tch) *) .ch{background:rgba(255,255,255,.22)!important;color:#fff!important}
-#menu button small{display:block;color:var(--text2);font-size:12px}#menu .i.ok{margin-left:auto;color:var(--accent)}#menu hr{border:0;border-top:.5px solid var(--line);margin:5px 10px}#menu .mh{line-height:1.35}#menu [data-mi=x]{cursor:default}#menu [data-mi=x]:hover:where(html:not(.tch) *){background:none;color:inherit}#menu [data-mi=x]:hover:where(html:not(.tch) *) small{color:var(--text2)}
+#menu button small{display:block;color:var(--text2);font-size:12px}#menu .i.ok{margin-left:auto;color:var(--accent)}#menu hr{border:0;border-top:.5px solid var(--line);margin:5px 10px}#menu .mh{line-height:1.35}#menu .menuver{margin:0;padding:5px 12px 6px;text-align:center;font-size:12px;line-height:1.3;color:var(--text2);font-variant-numeric:tabular-nums;user-select:none}#menu [data-mi=x]{cursor:default}#menu [data-mi=x]:hover:where(html:not(.tch) *){background:none;color:inherit}#menu [data-mi=x]:hover:where(html:not(.tch) *) small{color:var(--text2)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,24px) scale(.96);background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);color:var(--text);border-radius:999px;corner-shape:round;padding:10px 22px 10px 14px;display:flex;gap:10px;align-items:center;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s,transform .4s var(--ease);max-width:calc(100vw - 24px);box-shadow:var(--pop),inset 0 0 0 .5px var(--glass-b),0 0 0 .5px var(--line2)}
 #toast.on{opacity:1;transform:translate(-50%,0)}#toast b{font-weight:500;display:block}#toast small{color:var(--text2);font-size:12.5px}#toast .i{color:#fff;background:var(--sgreen);border-radius:50%;corner-shape:round;padding:4px;width:26px;height:26px;stroke-width:2.6}
 #tip{position:fixed;left:0;top:0;z-index:70;background:var(--elev);color:var(--text);font-size:12.5px;line-height:1.45;padding:6px 10px;border-radius:calc(8px * var(--sq));corner-shape:var(--cs);pointer-events:none;opacity:0;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:var(--pop),0 0 0 .5px var(--line)}#tip.on{opacity:1}
@@ -2815,7 +2815,7 @@ button.mk-t:hover:where(html:not(.tch) *) b{color:var(--accent)}
 .tm-p{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.tm-p .av{--s:72px;margin-bottom:8px}.tm-p b{font-size:16px;font-weight:600}.tm-p small{font-size:13px;color:var(--text2)}
 .tm-a{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:0 0 14px;font-size:14.5px}.tm-a dt{color:var(--text2)}.tm-a dd{margin:0;display:flex;flex-wrap:wrap;gap:6px;overflow-wrap:anywhere}
 /* ================= the next version ================= */
-.fb-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}.fb-v{font-size:14px;color:var(--text2);font-variant-numeric:tabular-nums}
+.fb-top{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .fbg{margin-top:28px;max-width:860px}.fbg h3{margin:0 0 4px;font-size:15px;color:var(--text2);font-weight:600}
 .fb{display:flex;flex-direction:column;gap:5px;width:100%;border:0;border-bottom:.5px solid var(--line2);background:none;padding:14px 2px;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .fb-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}.fb-m b{font-weight:600;display:inline-flex;align-items:center;gap:4px}.fb-m b .i{width:14px;height:14px}
@@ -2893,7 +2893,7 @@ html.tch body.stage :is(.nvline,.nvadd,.nvz.closed){transform:rotateY(var(--ty,2
 
 </style>
 <script src="config.js"></script>
-<script>window.LIVE=true;window.OS_V='202612241933'</script>
+<script>window.LIVE=true;window.OS_V='202612242042'</script>
 </head>
 <body>
 <div class="app">
@@ -6005,10 +6005,11 @@ document.addEventListener('click',e=>{if(!ME)return;const q=s=>e.target.closest(
 /* dev.js */
 'use strict';
 /* ================= the OS itself: its version, what the team wants changed next, and teams still to come =================
-   OS_VER goes up by one step at every release. A comment is "sent" when the list is copied out for the next round (it remembers the version it was
+   OS_VER is a.b.c: a = the way the team works changes, b = something new, c = only repairs (left out when 0). Counting goes on past 9 (1.9 → 1.10).
+   It goes up at every release, for the live page and the demo together. A comment is "sent" when the list is copied out for the next round (it remembers the version it was
    sent from); once a newer version is running, everything that was sent is taken as done and no longer shown. Comments nobody has sent yet stay. */
-const OS_VER='1.1';
-const verNum=v=>String(v||'0').split('.').reduce((a,x)=>a*1000+(+x||0),0);
+const OS_VER='1.2';
+const verNum=v=>[0,1,2].reduce((a,i)=>a*1000+(+String(v||'0').split('.')[i]||0),0);
 const FB=[],SQUADS=[];
 const fbDone=f=>!!f.sent&&verNum(f.sent)<verNum(OS_VER),fbOpen=()=>FB.filter(f=>!fbDone(f)&&!(f.ref&&squadLive(squadOf(f.ref))));
 const FB_SCOPE=['ทั้งหน้า','เฉพาะส่วน','การเชื่อมโยง','หน้าตา (UI)','ข้อมูล / ตัวเลข','ใช้ไม่ได้ / error','เพิ่มของใหม่'],FB_PRI=['ใช้งานต่อไม่ได้','ควรแก้','มีก็ดี'];
@@ -6062,7 +6063,7 @@ const fbHead=f=>[f.scope,f.part,f.link?'↔ '+f.link:''].filter(Boolean).join(' 
 function pDev(){const a=fbOpen(),order=[FB_ALL,FB_GATE,...fbPages()],by=grp(a,f=>f.page),ks=[...by.keys()].sort((x,y)=>(order.indexOf(x)+1||99)-(order.indexOf(y)+1||99)),neu=a.filter(f=>f.sent!==OS_VER);
  const row=f=>`<button type="button" class="fb" data-fbed="${f.id}"><span class="fb-m">${chip(f.scope,f.scope.startsWith('ใช้ไม่ได้')?'red':'gray')}${f.part?`<b>${esc(f.part)}</b>`:''}${f.link?`<b>${ico('link')}${esc(f.link)}</b>`:''}${f.pri!==FB_PRI[1]?chip(f.pri,f.pri===FB_PRI[0]?'red':'gray'):''}<span class="grow"></span>${f.sent===OS_VER?`<span class="fb-s">${ico('check')}ส่งแล้ว</span>`:''}</span>
   ${f.now?`<span class="fb-n">${esc(f.now)}</span>`:''}${f.want?`<span class="fb-w">${esc(f.want)}</span>`:''}<small>${esc([ROLE[f.by]?.nick||f.by,dshort(String(f.at).slice(0,10)),f.dev].filter(Boolean).join(' · '))}</small></button>`;
- return pageHead('พัฒนา OS')+`<div class="fb-top"><span class="fb-v">version ${OS_VER}</span><span class="grow"></span>${a.length?btn(ico('copy')+(neu.length?'คัดลอกไปแก้':'คัดลอกอีกครั้ง'),'data-fbcopy'):''}${btn(ico('plus')+'คอมเมนต์','data-fbnew','primary')}</div>${a.length?'<div class="w2">'+ks.map(k=>`<section class="fbg"><h3>${esc(k)}</h3>${by.get(k).sort((x,y)=>FB_PRI.indexOf(x.pri)-FB_PRI.indexOf(y.pri)||(x.id<y.id?-1:1)).map(row).join('')}</section>`).join('')+'</div>':'<div class="empty"><p>ไม่มีเรื่องค้าง</p></div>'}`}
+ return pageHead('พัฒนา OS')+`<div class="fb-top"><span class="grow"></span>${a.length?btn(ico('copy')+(neu.length?'คัดลอกไปแก้':'คัดลอกอีกครั้ง'),'data-fbcopy'):''}${btn(ico('plus')+'คอมเมนต์','data-fbnew','primary')}</div>${a.length?'<div class="w2">'+ks.map(k=>`<section class="fbg"><h3>${esc(k)}</h3>${by.get(k).sort((x,y)=>FB_PRI.indexOf(x.pri)-FB_PRI.indexOf(y.pri)||(x.id<y.id?-1:1)).map(row).join('')}</section>`).join('')+'</div>':'<div class="empty"><p>ไม่มีเรื่องค้าง</p></div>'}`}
 /* the whole list as text, ready to paste where the next version is made */
 function fbText(a){const by=grp(a,f=>f.page);return`คอมเมนต์พัฒนา damndy OS (จาก version ${OS_VER}) · ${a.length} เรื่อง\n`+[...by].map(([p,l])=>`\n## ${p}\n`+l.map(f=>[`- [${f.id}] ${fbHead(f)} · ${f.pri}`,f.now?`  ตอนนี้: ${f.now.replace(/\n/g,'\n    ')}`:'',f.want?`  อยากให้: ${f.want.replace(/\n/g,'\n    ')}`:'',f.url?`  ลิงก์: ${f.url}`:'',f.err?`  error: ${f.err}`:'',`  โดย ${f.by}${f.dev?' · '+f.dev:''}`].filter(Boolean).join('\n')).join('\n')).join('\n')}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}x.remove();return ok}}
@@ -8263,7 +8264,7 @@ document.addEventListener('pointermove',e=>{if(tip.classList.contains('on'))tipA
 document.addEventListener('pointerdown',()=>tip.classList.remove('on'),true);
 
 /* ---- popover menus ---- */
-function menu(anchor,items){const m=$('#menu');m.innerHTML=items.map(it=>it==='-'?'<hr>':`<button data-mi="${esc(it.k)}">${it.h||esc(it.t)}</button>`).join('');m.classList.add('on');
+function menu(anchor,items){const m=$('#menu');m.innerHTML=items.map(it=>it==='-'?'<hr>':it.foot?`<p class="menuver">${esc(it.foot)}</p>`:`<button data-mi="${esc(it.k)}">${it.h||esc(it.t)}</button>`).join('');m.classList.add('on');
  /* from the bottom bar: a sheet centred over the bar, growing up out of the + (standard on phones) */
  const fromBar=!!anchor.closest('#tabbar');m.classList.toggle('msheet',fromBar);
  if(fromBar){const bar=$('#tabbar').getBoundingClientRect(),ar=anchor.getBoundingClientRect();m.style.left='';m.style.top='';m.style.bottom=(innerHeight-bar.top+12)+'px';
@@ -8273,7 +8274,7 @@ function menu(anchor,items){const m=$('#menu');m.innerHTML=items.map(it=>it==='-
  const r=anchor.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;let x=r.left,y=r.bottom+6;if(x+w>innerWidth-8)x=innerWidth-w-8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-6);m.style.left=x+'px';m.style.top=y+'px';m._items=items}
 const closeMenu=()=>$('#menu').classList.remove('on');
 function openMenu(b){const k=b.dataset.menu;if(k==='rv')return rvMenu(b);if(k==='rvx')return openForm('lib',{_sup:b.dataset.supN});
- if(k==='me')return menu(b,[{k:'x',h:`${av(ME,'xs')}<span class="mh"><b>${esc(ME)}</b><small>${esc((TM[ME]||{}).role||'')}</small></span>`},'-',...(tierNow()==='core'?[{k:'fb',h:`${ico('chat')}คอมเมนต์ให้ OS`},{k:'dev',h:`${ico('list')}รายการที่รอแก้`},'-',{k:'set',h:`${ico('gear')}ตั้งค่า`}]:[]),{k:'pin',h:`${ico('key')}เปลี่ยนรหัส`},{k:'out',h:`${ico('users')}ออกจากโปรไฟล์`}]);
+ if(k==='me')return menu(b,[{k:'x',h:`${av(ME,'xs')}<span class="mh"><b>${esc(ME)}</b><small>${esc((TM[ME]||{}).role||'')}</small></span>`},'-',...(tierNow()==='core'?[{k:'fb',h:`${ico('chat')}คอมเมนต์ให้ OS`},{k:'dev',h:`${ico('list')}รายการที่รอแก้`},'-',{k:'set',h:`${ico('gear')}ตั้งค่า`}]:[]),{k:'pin',h:`${ico('key')}เปลี่ยนรหัส`},{k:'out',h:`${ico('users')}ออกจากโปรไฟล์`},'-',{foot:'damndy OS '+OS_VER}]);
  if(k==='add')return openAdd();
  if(k==='st'){const code=route().rec,j=JM[code];return menu(b,[...JSTAGES,'ไม่ได้งาน'].filter(s=>s!==j.st).map(s=>({k:'st:'+s,h:lchip('stat',s)})))}
  if(k==='pp'){const p=PLAN_POSTS.find(x=>x.id===b.dataset.id);return menu(b,[{k:'x',h:`<span class="mh"><b>${esc(p.title)}</b><small>${dshort(p.d)} · ${esc(p.plat)} · ${esc(p.fmt)} · ผลิตโดย ${esc(p.maker)}</small></span>`},'-',...LS.pstat.filter(([s])=>s!==p.st).map(([s,c])=>({k:'pp:'+p.id+':'+s,h:'เปลี่ยนเป็น '+chip(s,c)}))])}}
